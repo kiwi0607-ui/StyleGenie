@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5f1">
+  <meta name="description" content="Style Genie — discover outfits selected around your style, occasion and budget.">
+  <title>Style Genie — Find your feel-good fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Existing Botpress webchat integration from your project -->
+  <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+  <script src="https://files.bpcontent.cloud/2026/11/25/01/20261125014627-SAI1R38R.js" defer></script>
+</head>
+<body>
+  <div class="announcement">A little more you, in every outfit <span>✦</span> Discover your personal style</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Style Genie home"><span class="brand-symbol">✳</span><span>style genie<small>YOUR PERSONAL STYLE EDIT</small></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#shop">Shop</a><a href="#profile">Style profile</a><a href="#tryon">Virtual try-on</a><a href="#stylist">AI stylist</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="headerSearchBtn" aria-label="Focus search">⌕</button>
+      <button class="icon-button wishlist-head" id="wishlistBtn" aria-label="Open wishlist">♡ <span id="wishlistCount">0</span></button>
+      <button class="bag-button" id="cartBtn">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">THE STYLE GENIE EDIT · 2026</p>
+        <h1>Wear what<br>makes you <em>feel.</em></h1>
+        <p class="hero-description">A thoughtful little corner for finding outfits that fit your mood, your plans and your kind of beautiful.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a><a class="text-link" href="#profile">Find my style <span>→</span></a></div>
+        <div class="hero-note"><span class="sparkle">✳</span><span><b>Style, made personal</b><small>Recommendations shaped around your preferences</small></span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1539109998233-5b9f8d7c8e4d?auto=format&fit=crop&w=1100&q=85" alt="Editorial fashion look in a warm neutral outfit" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85'">
+        <div class="hero-sticker"><span>THE</span><b>NEW<br>MOOD</b><span>STYLE GENIE ✳</span></div>
+        <div class="hero-caption">Your wardrobe, with a little more magic.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>01</b><span>Discover pieces<br>you'll love</span></div><div><b>02</b><span>Personalized<br>style suggestions</span></div><div><b>03</b><span>Try a look<br>before you decide</span></div><div><b>04</b><span>Save your<br>favourites</span></div>
+    </section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-top">
+        <div><p class="eyebrow">A CURATED WARDROBE</p><h2>Find your <em>next favourite.</em></h2><p class="section-sub">Easy pieces, special-occasion looks and everything in between.</p></div>
+        <a class="text-link desktop-link" href="#shop">Shop all styles ↗</a>
+      </div>
+      <div class="shop-toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search dresses, tops, colours..." aria-label="Search products"><button id="clearSearch" aria-label="Clear search">×</button></label>
+        <div class="toolbar-right"><label class="sort-label">Sort by <select id="sortSelect"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label><button class="filter-toggle" id="filterToggle">☷ Filters</button></div>
+      </div>
+      <div class="category-row" id="categoryRow">
+        <button class="category-pill active" data-category="All">All pieces</button><button class="category-pill" data-category="Dresses">Dresses</button><button class="category-pill" data-category="Tops">Tops</button><button class="category-pill" data-category="Bottoms">Bottoms</button><button class="category-pill" data-category="Ethnic">Ethnic wear</button>
+      </div>
+      <div class="filter-panel hidden" id="filterPanel">
+        <label>Maximum price <select id="priceFilter"><option value="5000">Any price</option><option value="1000">Under ₹1,000</option><option value="1500">Under ₹1,500</option><option value="2000">Under ₹2,000</option><option value="2500">Under ₹2,500</option></select></label>
+        <label>Colour <select id="colourFilter"><option value="Any">Any colour</option><option>Black</option><option>White</option><option>Blue</option><option>Pink</option><option>Green</option></select></label>
+        <button class="text-link" id="resetFilters">Reset filters</button>
+      </div>
+      <div class="result-line"><span id="resultCount">10 pieces</span><span>Thoughtfully picked for your everyday</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>✳</span><h3>No pieces found just yet</h3><p>Try another search or reset your filters.</p><button class="button button-dark" id="emptyReset">Show all pieces</button></div>
+    </section>
+
+    <section class="editorial-banner">
+      <div class="editorial-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Fashion editorial styling" loading="lazy"></div>
+      <div class="editorial-copy"><p class="eyebrow">YOUR STYLE, YOUR RULES</p><h2>Not just trends.<br><em>Your kind of timeless.</em></h2><p>Build a wardrobe that feels like you. Start with what you love, then let us help with the rest.</p><a class="button button-light" href="#profile">Create my style profile ↗</a></div>
+    </section>
+
+    <section class="profile-section section-wrap" id="profile">
+      <div class="section-top"><div><p class="eyebrow">A MORE PERSONAL EDIT</p><h2>Let's find your <em>style rhythm.</em></h2><p class="section-sub">Share a few preferences to make your recommendations more relevant.</p></div><span class="step-mark">01 / PERSONALIZE</span></div>
+      <div class="profile-card">
+        <form id="profileForm" class="profile-form">
+          <div class="form-intro"><span>✳</span><div><b>Your style profile</b><p>Measurements are optional for general styling suggestions.</p></div></div>
+          <div class="form-grid">
+            <label>Bust (inches)<input type="number" id="bust" min="1" max="100" step=".5" placeholder="e.g. 36"></label>
+            <label>Waist (inches)<input type="number" id="waist" min="1" max="100" step=".5" placeholder="e.g. 30"></label>
+            <label>Hips (inches)<input type="number" id="hips" min="1" max="100" step=".5" placeholder="e.g. 40"></label>
+            <label>Height (cm)<input type="number" id="height" min="80" max="230" placeholder="e.g. 163"></label>
+            <label>Shopping for<select id="occasion"><option>Casual</option><option>Party</option><option>Office</option><option>Festive</option><option>Date</option><option>Travel</option></select></label>
+            <label>Style mood<select id="style"><option>Western</option><option>Ethnic</option><option>Minimal</option><option>Streetwear</option><option>Elegant</option></select></label>
+            <label>Favourite colour<select id="colour"><option>Any</option><option>Black</option><option>White</option><option>Blue</option><option>Pink</option><option>Green</option></select></label>
+            <label>Budget (₹)<input type="number" id="budget" min="0" value="2500"></label>
+          </div>
+          <div class="form-bottom"><button class="button button-dark" type="submit">Build my style edit ↗</button><span id="profileMessage" aria-live="polite"></span></div>
+          <div id="shapeResult" class="shape-result hidden" aria-live="polite"></div>
+        </form>
+        <div class="profile-aside"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Friends enjoying fashion shopping" loading="lazy"><div><b>Good style starts with you.</b><p>Our suggestions are a starting point, not rules. Wear what makes you feel confident.</p></div></div>
+      </div>
+    </section>
+
+    <section class="tryon-section" id="tryon">
+      <div class="section-wrap">
+        <div class="section-top"><div><p class="eyebrow">A LITTLE STYLE MAGIC</p><h2>Meet your <em>virtual fitting room.</em></h2><p class="section-sub">Explore an AI-powered outfit preview using the demo below.</p></div><span class="step-mark">02 / EXPERIMENT</span></div>
+        <div class="tryon-card"><div class="tryon-head"><div><span class="round-icon">✳</span><b>Style Genie Try-On Studio</b></div><span class="powered">Powered by IDM-VTON demo</span></div><iframe src="https://yisol-idm-vton.hf.space" title="IDM-VTON virtual try-on demo" loading="lazy" allow="camera; microphone" referrerpolicy="no-referrer"></iframe><p class="tryon-disclaimer">This is an external community demo. Availability and free GPU quota can vary. Uploaded images are processed by the external service. AI previews are not a guarantee of garment size or fit.</p><a class="text-link" href="https://huggingface.co/spaces/yisol/IDM-VTON" target="_blank" rel="noopener">Open try-on in a new tab ↗</a></div>
+      </div>
+    </section>
+
+    <section class="stylist-section section-wrap" id="stylist">
+      <div><p class="eyebrow">YOUR STYLE COMPANION</p><h2>A second opinion<br><em>is always in style.</em></h2><p>Ask the Style Genie assistant for outfit combinations, occasion ideas, colour pairings and styling tips.</p><p class="stylist-hint">Look for the chat bubble in the bottom-right corner.</p></div>
+      <div class="stylist-art"><img src="https://images.unsplash.com/photo-1539109998233-5b9f8d7c8e4d?auto=format&fit=crop&w=900&q=85" alt="Fashion styling inspiration" loading="lazy"><div class="chat-note">Need a little outfit inspo? <b>Let's style it ✳</b></div></div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">A NOTE FROM STYLE GENIE</p><h2>Good outfits. Good energy.</h2><p>Save your favourites, explore new looks and make getting dressed feel fun again.</p><a class="button button-light" href="#shop">Explore the edit ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-symbol">✳</span><span>style genie<small>YOUR PERSONAL STYLE EDIT</small></span></a><p>Personal style, made simpler.</p><div><a href="#shop">Shop</a><a href="#profile">Style profile</a><a href="#tryon">Virtual try-on</a></div><small>© 2026 Style Genie · Student project demo</small></footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Your bag <span id="drawerCount">(0)</span></h3></div><button class="close-button" id="closeCart" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>♡</span><b>Your bag is waiting</b><p>Add something lovely from the collection.</p><button class="button button-dark" id="continueShopping">Explore pieces</button></div>
+    <div class="cart-footer" id="cartFooter"><div><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Shipping and taxes are calculated at checkout.</small><button class="button button-dark full-button" id="checkoutBtn">Continue to checkout ↗</button></div>
+  </aside>
+
+  <section class="modal hidden" id="productModal" role="dialog" aria-modal="true" aria-label="Product details"><button class="close-button modal-close" id="closeModal">×</button><div id="modalContent"></div></section>
+  <section class="modal checkout-modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Demo checkout"><button class="close-button modal-close" id="closeCheckout">×</button><div id="checkoutContent"></div></section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
